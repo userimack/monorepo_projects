@@ -1,4 +1,4 @@
-.PHONY: help build up down restart logs clean fetch-ai fetch-ml fetch-cv shell
+.PHONY: help build up down restart logs clean fetch-ai fetch-ml fetch-cv fetch-cs fetch-math fetch-all shell
 
 help:
 	@echo "ArXiv Research Tracker - Docker Commands"
@@ -9,9 +9,17 @@ help:
 	@echo "make restart     - Restart the application"
 	@echo "make logs        - View application logs"
 	@echo "make clean       - Remove containers and images"
+	@echo ""
+	@echo "Quick Fetch Commands:"
 	@echo "make fetch-ai    - Fetch latest AI papers"
 	@echo "make fetch-ml    - Fetch latest ML papers"
 	@echo "make fetch-cv    - Fetch latest CV papers"
+	@echo ""
+	@echo "Bulk Fetch Commands:"
+	@echo "make fetch-cs    - Fetch ALL Computer Science papers"
+	@echo "make fetch-math  - Fetch ALL Mathematics papers"
+	@echo "make fetch-all   - Fetch from ALL categories (30-40 min)"
+	@echo ""
 	@echo "make shell       - Open shell in container"
 
 build:
@@ -42,6 +50,20 @@ fetch-ml:
 
 fetch-cv:
 	docker-compose exec arxiv-tracker python fetch_papers.py --topics cs.CV --days 1
+
+fetch-cs:
+	@echo "Fetching ALL Computer Science papers (38 categories)..."
+	docker-compose exec arxiv-tracker python fetch_all_categories.py --domains "Computer Science"
+
+fetch-math:
+	@echo "Fetching ALL Mathematics papers (28 categories)..."
+	docker-compose exec arxiv-tracker python fetch_all_categories.py --domains "Mathematics"
+
+fetch-all:
+	@echo "⚠️  This will fetch from ALL categories and may take 30-40 minutes!"
+	@echo "Press Ctrl+C within 5 seconds to cancel..."
+	@sleep 5
+	docker-compose exec arxiv-tracker python fetch_all_categories.py --all
 
 shell:
 	docker-compose exec arxiv-tracker /bin/bash
