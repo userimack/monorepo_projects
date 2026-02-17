@@ -8,6 +8,7 @@ import { createServer } from 'http';
 import { vmeRoutes } from './modules/vme/vme.routes.js';
 import { marketDataRoutes } from './modules/market-data/market-data.routes.js';
 import { tradingRoutes } from './modules/trading/trading.routes.js';
+import { fnoRoutes } from './modules/fno/fno.routes.js';
 import { WebSocketManager } from './shared/websocket/manager.js';
 import { setupWorkers } from './shared/jobs/queue.js';
 
@@ -69,6 +70,7 @@ fastify.get('/health', async () => {
 await fastify.register(vmeRoutes, { prefix: '/api/vme' });
 await fastify.register(marketDataRoutes, { prefix: '/api/market' });
 await fastify.register(tradingRoutes, { prefix: '/api/trading' });
+await fastify.register(fnoRoutes, { prefix: '/api/fno' });
 
 const start = async () => {
   try {
