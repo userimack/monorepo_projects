@@ -9,8 +9,10 @@ import { vmeRoutes } from './modules/vme/vme.routes.js';
 import { marketDataRoutes } from './modules/market-data/market-data.routes.js';
 import { tradingRoutes } from './modules/trading/trading.routes.js';
 import { fnoRoutes } from './modules/fno/fno.routes.js';
+import { authRoutes } from './modules/auth/auth.routes.js';
 import { WebSocketManager } from './shared/websocket/manager.js';
 import { setupWorkers } from './shared/jobs/queue.js';
+import { prisma } from './shared/prisma/client.js';
 
 config();
 
@@ -63,10 +65,13 @@ fastify.setErrorHandler((error, request, reply) => {
   });
 });
 
+fastify.decorate('prisma', prisma);
+
 fastify.get('/health', async () => {
   return { status: 'ok', timestamp: new Date().toISOString() };
 });
 
+await fastify.register(authRoutes, { prefix: '/api/auth' });
 await fastify.register(vmeRoutes, { prefix: '/api/vme' });
 await fastify.register(marketDataRoutes, { prefix: '/api/market' });
 await fastify.register(tradingRoutes, { prefix: '/api/trading' });
