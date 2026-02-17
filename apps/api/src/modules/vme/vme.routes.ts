@@ -1,5 +1,6 @@
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { VmeService } from './vme.service.js';
+import { authMiddleware } from '../auth/auth.middleware.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -11,7 +12,9 @@ declare module 'fastify' {
 }
 
 export async function vmeRoutes(fastify: FastifyInstance) {
-  fastify.get('/balance', async (request: FastifyRequest, reply: FastifyReply) => {
+  fastify.get('/balance', {
+    preHandler: authMiddleware
+  }, async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       if (!request.user) {
         return reply.code(401).send({ success: false, error: 'Unauthorized' });
@@ -42,6 +45,7 @@ export async function vmeRoutes(fastify: FastifyInstance) {
   });
 
   fastify.get('/transactions', {
+    preHandler: authMiddleware,
     schema: {
       querystring: {
         type: 'object',
@@ -80,7 +84,9 @@ export async function vmeRoutes(fastify: FastifyInstance) {
     }
   });
 
-  fastify.post('/reset', async (request: FastifyRequest, reply: FastifyReply) => {
+  fastify.post('/reset', {
+    preHandler: authMiddleware
+  }, async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       if (!request.user) {
         return reply.code(401).send({ success: false, error: 'Unauthorized' });

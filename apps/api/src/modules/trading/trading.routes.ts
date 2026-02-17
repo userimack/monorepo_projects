@@ -1,10 +1,12 @@
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { TradingService } from './trading.service.js';
+import { authMiddleware } from '../auth/auth.middleware.js';
 import Decimal from 'decimal.js';
 import { OrderType, Side, Product, Segment, Exchange, OrderStatus } from '@prisma/client';
 
 export async function tradingRoutes(fastify: FastifyInstance) {
   fastify.post('/orders', {
+    preHandler: authMiddleware,
     schema: {
       body: {
         type: 'object',
@@ -73,6 +75,7 @@ export async function tradingRoutes(fastify: FastifyInstance) {
   });
 
   fastify.get('/orders', {
+    preHandler: authMiddleware,
     schema: {
       querystring: {
         type: 'object',
@@ -110,6 +113,7 @@ export async function tradingRoutes(fastify: FastifyInstance) {
   });
 
   fastify.delete('/orders/:orderId', {
+    preHandler: authMiddleware,
     schema: {
       params: {
         type: 'object',
@@ -142,6 +146,7 @@ export async function tradingRoutes(fastify: FastifyInstance) {
   });
 
   fastify.get('/positions', {
+    preHandler: authMiddleware,
     schema: {
       querystring: {
         type: 'object',
