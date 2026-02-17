@@ -1,42 +1,33 @@
-FROM node:20-alpine AS base
-
-# Install pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
-
-# Set working directory
+FROM node:20-alpine AS builder
 WORKDIR /app
 
-# Copy root workspace files
-COPY pnpm-workspace.yaml ./
-COPY pnpm-lock.yaml ./
-COPY package.json ./
+# Copy all source files
+COPY apps/web .
 
-# Copy web app
-COPY apps/web ./apps/web
-
-# Install dependencies from root
-RUN pnpm install --frozen-lockfile
+# Install dependencies with npm
+RUN npm install
 
 # Build the application
-WORKDIR /app/apps/web
-RUN pnpm build
+RUN npm run build
 
-# Production stage
-FROM node:20-alpine AS production
-
-RUN corepack enable && corepack prepare pnpm@latest --activate
-
+FROM node:20-alpine AS runner
 WORKDIR /app
 
-# Copy built files and dependencies
-COPY --from=base /app/apps/web/.next ./.next
-COPY --from=base /app/apps/web/node_modules ./node_modules
-COPY --from=base /app/apps/web/package.json ./
-COPY --from=base /app/apps/web/public ./public
-COPY --from=base /app/apps/web/next.config.ts ./
+ENV NODE_ENV=production
 
-# Expose port
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 nextjs
+
+# Copy necessary files
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+USER nextjs
+
 EXPOSE 3000
 
-# Start the application
-CMD ["pnpm", "start"]
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+
+CMD ["node", "server.js"]
