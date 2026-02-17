@@ -1,0 +1,4 @@
+crewai>=0.75.0
+langchain_community>=0.0.29
+arxiv>=1.4.0
+crewai-tools>=0.17.0
