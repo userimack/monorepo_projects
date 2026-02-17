@@ -4,7 +4,10 @@ import cookie from '@fastify/cookie';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import { config } from 'dotenv';
+import { createServer } from 'http';
 import { vmeRoutes } from './modules/vme/vme.routes.js';
+import { marketDataRoutes } from './modules/market-data/market-data.routes.js';
+import { WebSocketManager } from './shared/websocket/manager.js';
 
 config();
 
@@ -62,6 +65,7 @@ fastify.get('/health', async () => {
 });
 
 await fastify.register(vmeRoutes, { prefix: '/api/vme' });
+await fastify.register(marketDataRoutes, { prefix: '/api/market' });
 
 const start = async () => {
   try {
@@ -69,7 +73,12 @@ const start = async () => {
     const host = process.env.HOST || '0.0.0.0';
     
     await fastify.listen({ port, host });
+    
+    const httpServer = createServer(fastify.server);
+    new WebSocketManager(httpServer);
+    
     fastify.log.info(`🚀 Server running on http://${host}:${port}`);
+    fastify.log.info(`🔌 WebSocket ready on ws://${host}:${port}`);
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);
