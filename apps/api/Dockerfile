@@ -1,5 +1,8 @@
 FROM node:20-alpine AS base
 
+# Install OpenSSL and other dependencies for Prisma
+RUN apk add --no-cache openssl libc6-compat
+
 # Install pnpm
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
@@ -31,6 +34,9 @@ RUN pnpm --filter @trademock/api build
 
 # Production stage
 FROM node:20-alpine AS production
+
+# Install OpenSSL for Prisma
+RUN apk add --no-cache openssl libc6-compat
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
