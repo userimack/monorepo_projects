@@ -6,17 +6,19 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 # Set working directory
 WORKDIR /app
 
-# Copy package files
-COPY apps/web/package.json ./
-COPY apps/web/pnpm-lock.yaml ./
+# Copy root workspace files
+COPY pnpm-workspace.yaml ./
+COPY pnpm-lock.yaml ./
+COPY package.json ./
 
-# Install dependencies
+# Copy web app
+COPY apps/web ./apps/web
+
+# Install dependencies from root
 RUN pnpm install --frozen-lockfile
 
-# Copy source files
-COPY apps/web .
-
 # Build the application
+WORKDIR /app/apps/web
 RUN pnpm build
 
 # Production stage
@@ -27,10 +29,11 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 WORKDIR /app
 
 # Copy built files and dependencies
-COPY --from=base /app/.next ./.next
-COPY --from=base /app/node_modules ./node_modules
-COPY --from=base /app/package.json ./
-COPY --from=base /app/public ./public
+COPY --from=base /app/apps/web/.next ./.next
+COPY --from=base /app/apps/web/node_modules ./node_modules
+COPY --from=base /app/apps/web/package.json ./
+COPY --from=base /app/apps/web/public ./public
+COPY --from=base /app/apps/web/next.config.ts ./
 
 # Expose port
 EXPOSE 3000
