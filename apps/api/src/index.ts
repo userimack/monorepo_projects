@@ -7,7 +7,9 @@ import { config } from 'dotenv';
 import { createServer } from 'http';
 import { vmeRoutes } from './modules/vme/vme.routes.js';
 import { marketDataRoutes } from './modules/market-data/market-data.routes.js';
+import { tradingRoutes } from './modules/trading/trading.routes.js';
 import { WebSocketManager } from './shared/websocket/manager.js';
+import { setupWorkers } from './shared/jobs/queue.js';
 
 config();
 
@@ -66,6 +68,7 @@ fastify.get('/health', async () => {
 
 await fastify.register(vmeRoutes, { prefix: '/api/vme' });
 await fastify.register(marketDataRoutes, { prefix: '/api/market' });
+await fastify.register(tradingRoutes, { prefix: '/api/trading' });
 
 const start = async () => {
   try {
@@ -76,9 +79,11 @@ const start = async () => {
     
     const httpServer = createServer(fastify.server);
     new WebSocketManager(httpServer);
+    setupWorkers();
     
     fastify.log.info(`🚀 Server running on http://${host}:${port}`);
     fastify.log.info(`🔌 WebSocket ready on ws://${host}:${port}`);
+    fastify.log.info(`⚙️  Background workers started`);
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);
