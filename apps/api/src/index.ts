@@ -11,6 +11,7 @@ import { tradingRoutes } from './modules/trading/trading.routes.js';
 import { fnoRoutes } from './modules/fno/fno.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { portfolioRoutes } from './modules/portfolio/portfolio.routes.js';
+import { watchlistRoutes } from './modules/watchlist/watchlist.routes.js';
 import { WebSocketManager } from './shared/websocket/manager.js';
 import { setupWorkers } from './shared/jobs/queue.js';
 import { prisma } from './shared/prisma/client.js';
@@ -78,6 +79,7 @@ await fastify.register(marketDataRoutes, { prefix: '/api/market' });
 await fastify.register(tradingRoutes, { prefix: '/api/trading' });
 await fastify.register(fnoRoutes, { prefix: '/api/fno' });
 await fastify.register(portfolioRoutes, { prefix: '/api/portfolio' });
+await fastify.register(watchlistRoutes, { prefix: '/api/watchlist' });
 
 const start = async () => {
   try {
