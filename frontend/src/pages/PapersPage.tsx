@@ -13,7 +13,7 @@ export default function PapersPage() {
   const loadPapers = async () => {
     try {
       const data = await apiService.getPapers(20, 0);
-      setPapers(data.papers || []);
+      setPapers(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error('Error loading papers:', error);
     } finally {
