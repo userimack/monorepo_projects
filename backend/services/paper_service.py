@@ -1,5 +1,5 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_
+from sqlalchemy import select, and_, text
 from typing import List, Optional
 from uuid import UUID
 import logging
@@ -28,7 +28,7 @@ class PaperService:
         
         query += f" ORDER BY published_date DESC LIMIT {limit} OFFSET {offset}"
         
-        result = await self.db.execute(query)
+        result = await self.db.execute(text(query))
         rows = result.fetchall()
         
         return [dict(row._mapping) for row in rows]
@@ -48,7 +48,7 @@ class PaperService:
             GROUP BY p.id
         """
         
-        result = await self.db.execute(query, {"paper_id": str(paper_id)})
+        result = await self.db.execute(text(query), {"paper_id": str(paper_id)})
         row = result.fetchone()
         
         if row:
@@ -63,7 +63,7 @@ class PaperService:
             WHERE c.citing_paper_id = :paper_id
         """
         
-        result = await self.db.execute(query, {"paper_id": str(paper_id)})
+        result = await self.db.execute(text(query), {"paper_id": str(paper_id)})
         rows = result.fetchall()
         
         return [dict(row._mapping) for row in rows]

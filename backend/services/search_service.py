@@ -1,4 +1,5 @@
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import text
 from typing import List, Optional, Tuple
 from datetime import datetime
 import logging
@@ -42,12 +43,12 @@ class SearchService:
             params["date_to"] = date_to
         
         count_query = f"SELECT COUNT(*) FROM ({sql_query}) as subq"
-        count_result = await self.db.execute(count_query, params)
+        count_result = await self.db.execute(text(count_query), params)
         total = count_result.scalar()
         
         sql_query += f" ORDER BY published_date DESC LIMIT {limit} OFFSET {offset}"
         
-        result = await self.db.execute(sql_query, params)
+        result = await self.db.execute(text(sql_query), params)
         rows = result.fetchall()
         
         papers = [dict(row._mapping) for row in rows]

@@ -1,8 +1,10 @@
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import text
 from typing import List, Optional
 from uuid import UUID
 from datetime import datetime
 import logging
+import json
 
 from services.arxiv_fetcher import ArxivFetcher
 
@@ -47,10 +49,10 @@ class IngestService:
             ON CONFLICT DO NOTHING
         """
         
-        await self.db.execute(query, {
+        await self.db.execute(text(query), {
             "source": "arxiv",
             "source_id": paper['arxiv_id'],
-            "metadata": paper,
+            "metadata": json.dumps(paper),
             "priority": 5
         })
         await self.db.commit()
@@ -63,7 +65,7 @@ class IngestService:
             GROUP BY status
         """
         
-        result = await self.db.execute(query, {"job_id": job_id})
+        result = await self.db.execute(text(query), {"job_id": job_id})
         rows = result.fetchall()
         
         if not rows:
@@ -82,7 +84,7 @@ class IngestService:
             GROUP BY status
         """
         
-        result = await self.db.execute(query)
+        result = await self.db.execute(text(query))
         rows = result.fetchall()
         
         stats = {row[0]: row[1] for row in rows}
