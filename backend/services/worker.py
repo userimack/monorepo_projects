@@ -11,7 +11,9 @@ from api.config import get_settings
 from services.pdf_parser import PDFParser
 from services.entity_extractor import EntityExtractor
 from services.graph_populator import GraphPopulator
-from api.database import get_minio_client, get_neo4j_driver
+from services.embedding_service import EmbeddingService
+from services.vector_store import VectorStore
+from api.database import get_minio_client, get_neo4j_driver, get_qdrant_client
 
 logger = logging.getLogger(__name__)
 
@@ -20,12 +22,15 @@ class PaperProcessor:
         self.settings = get_settings()
         self.pdf_parser = PDFParser()
         self.entity_extractor = EntityExtractor()
+        self.embedding_service = EmbeddingService()
         self.graph_populator = None
+        self.vector_store = None
         self.minio_client = None
         self.session_maker = None
         
     async def initialize(self):
         await self.entity_extractor.initialize()
+        await self.embedding_service.initialize()
         
         database_url = self.settings.DATABASE_URL.replace('postgresql://', 'postgresql+asyncpg://')
         engine = create_async_engine(database_url, echo=False, pool_pre_ping=True)
@@ -36,7 +41,11 @@ class PaperProcessor:
         neo4j_driver = get_neo4j_driver()
         self.graph_populator = GraphPopulator(neo4j_driver)
         
-        logger.info("PaperProcessor initialized")
+        qdrant_client = get_qdrant_client()
+        self.vector_store = VectorStore(qdrant_client)
+        await self.vector_store.initialize()
+        
+        logger.info("PaperProcessor initialized with embeddings support")
     
     async def process_queue_item(self, queue_item: dict) -> bool:
         job_id = queue_item['id']
@@ -74,6 +83,29 @@ class PaperProcessor:
                                 paper_data=metadata,
                                 entities=entities
                             )
+                
+                # Generate and store embeddings (Phase 2)
+                if self.embedding_service and self.vector_store:
+                    try:
+                        embedding = self.embedding_service.generate_paper_embedding(
+                            title=metadata.get('title', ''),
+                            abstract=metadata.get('abstract', '')
+                        )
+                        
+                        self.vector_store.store_paper_embedding(
+                            paper_id=str(paper_id),
+                            embedding=embedding,
+                            metadata={
+                                'title': metadata.get('title'),
+                                'abstract': metadata.get('abstract'),
+                                'categories': metadata.get('categories', []),
+                                'primary_category': metadata.get('primary_category'),
+                                'published_date': str(metadata.get('published_date', ''))
+                            }
+                        )
+                        logger.info(f"Generated and stored embedding for paper {paper_id}")
+                    except Exception as e:
+                        logger.warning(f"Failed to generate embedding for paper {paper_id}: {e}")
                 
                 await self._update_paper_status(session, paper_id, 'completed')
                 await self._update_job_status(session, job_id, 'completed')
