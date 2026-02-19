@@ -24,11 +24,12 @@ export default function Dashboard() {
 
   const loadStats = async () => {
     try {
+      const papersData = await apiService.getPapers(1000, 0);
       const queueData = await apiService.getQueueStatus();
       const hypothesesData = await apiService.listHypotheses(100);
       
       setStats({
-        totalPapers: queueData.total || 0,
+        totalPapers: Array.isArray(papersData) ? papersData.length : 0,
         queuedJobs: queueData.queue_stats?.pending || 0,
         hypotheses: hypothesesData.count || 0,
         loading: false
