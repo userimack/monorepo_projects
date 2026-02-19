@@ -5,7 +5,7 @@ import logging
 
 from api.config import get_settings
 from api.database import init_db, close_db
-from api.routes import papers, search, ingest, hypotheses, graph, semantic, temporal
+from api.routes import papers, search, ingest, hypotheses, graph, semantic, temporal, hypothesis_v2
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -40,6 +40,7 @@ app.include_router(hypotheses.router, prefix="/api/v1/hypotheses", tags=["hypoth
 app.include_router(graph.router, prefix="/api/v1/graph", tags=["graph"])
 app.include_router(semantic.router, prefix="/api/v1/semantic", tags=["semantic-search"])
 app.include_router(temporal.router, prefix="/api/v1/temporal", tags=["temporal-analysis"])
+app.include_router(hypothesis_v2.router, prefix="/api/v1/hypothesis-engine", tags=["hypothesis-engine"])
 
 @app.get("/")
 async def root():
