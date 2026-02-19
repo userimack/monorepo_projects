@@ -150,14 +150,18 @@ class PaperProcessor:
     async def _create_or_update_paper(self, session: AsyncSession, metadata: dict) -> UUID:
         arxiv_id = metadata.get('arxiv_id')
         
-        # Parse dates from strings to datetime objects
+        # Parse dates from strings to datetime objects (remove timezone info for PostgreSQL)
         published_date = metadata.get('published_date')
         if isinstance(published_date, str):
-            published_date = date_parser.parse(published_date)
+            published_date = date_parser.parse(published_date).replace(tzinfo=None)
+        elif published_date and hasattr(published_date, 'tzinfo') and published_date.tzinfo:
+            published_date = published_date.replace(tzinfo=None)
         
         updated_date = metadata.get('updated_date')
         if isinstance(updated_date, str):
-            updated_date = date_parser.parse(updated_date)
+            updated_date = date_parser.parse(updated_date).replace(tzinfo=None)
+        elif updated_date and hasattr(updated_date, 'tzinfo') and updated_date.tzinfo:
+            updated_date = updated_date.replace(tzinfo=None)
         
         result = await session.execute(
             text("SELECT id FROM papers WHERE arxiv_id = :arxiv_id"),
