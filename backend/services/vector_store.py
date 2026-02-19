@@ -24,8 +24,8 @@ class VectorStore:
     
     async def initialize(self):
         """Initialize Qdrant collections"""
-        await self._create_paper_collection()
-        await self._create_concept_collection()
+        self._create_paper_collection()
+        self._create_concept_collection()
         logger.info("Vector store initialized")
     
     def _create_paper_collection(self):

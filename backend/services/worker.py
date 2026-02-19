@@ -4,8 +4,12 @@ from datetime import datetime
 from typing import Optional
 from uuid import UUID
 import aiohttp
+from dateutil import parser as date_parser
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 from sqlalchemy import select, update, text
+from neo4j import AsyncGraphDatabase
+from qdrant_client import QdrantClient
+from minio import Minio
 
 from api.config import get_settings
 from services.pdf_parser import PDFParser
@@ -13,7 +17,6 @@ from services.entity_extractor import EntityExtractor
 from services.graph_populator import GraphPopulator
 from services.embedding_service import EmbeddingService
 from services.vector_store import VectorStore
-from api.database import get_minio_client, get_neo4j_driver, get_qdrant_client
 
 logger = logging.getLogger(__name__)
 
@@ -36,12 +39,25 @@ class PaperProcessor:
         engine = create_async_engine(database_url, echo=False, pool_pre_ping=True)
         self.session_maker = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
         
-        self.minio_client = get_minio_client()
+        # Initialize MinIO
+        self.minio_client = Minio(
+            self.settings.MINIO_ENDPOINT,
+            access_key=self.settings.MINIO_ACCESS_KEY,
+            secret_key=self.settings.MINIO_SECRET_KEY,
+            secure=False
+        )
+        if not self.minio_client.bucket_exists("papers"):
+            self.minio_client.make_bucket("papers")
         
-        neo4j_driver = get_neo4j_driver()
+        # Initialize Neo4j
+        neo4j_driver = AsyncGraphDatabase.driver(
+            self.settings.NEO4J_URI,
+            auth=(self.settings.NEO4J_USER, self.settings.NEO4J_PASSWORD)
+        )
         self.graph_populator = GraphPopulator(neo4j_driver)
         
-        qdrant_client = get_qdrant_client()
+        # Initialize Qdrant
+        qdrant_client = QdrantClient(url=self.settings.QDRANT_URL)
         self.vector_store = VectorStore(qdrant_client)
         await self.vector_store.initialize()
         
@@ -134,6 +150,15 @@ class PaperProcessor:
     async def _create_or_update_paper(self, session: AsyncSession, metadata: dict) -> UUID:
         arxiv_id = metadata.get('arxiv_id')
         
+        # Parse dates from strings to datetime objects
+        published_date = metadata.get('published_date')
+        if isinstance(published_date, str):
+            published_date = date_parser.parse(published_date)
+        
+        updated_date = metadata.get('updated_date')
+        if isinstance(updated_date, str):
+            updated_date = date_parser.parse(updated_date)
+        
         result = await session.execute(
             text("SELECT id FROM papers WHERE arxiv_id = :arxiv_id"),
             {"arxiv_id": arxiv_id}
@@ -157,8 +182,8 @@ class PaperProcessor:
                     "paper_id": str(paper_id),
                     "title": metadata.get('title'),
                     "abstract": metadata.get('abstract'),
-                    "published_date": metadata.get('published_date'),
-                    "updated_date": metadata.get('updated_date'),
+                    "published_date": published_date,
+                    "updated_date": updated_date,
                     "categories": metadata.get('categories', []),
                     "primary_category": metadata.get('primary_category'),
                     "pdf_url": metadata.get('pdf_url'),
@@ -178,8 +203,8 @@ class PaperProcessor:
                     "arxiv_id": arxiv_id,
                     "title": metadata.get('title'),
                     "abstract": metadata.get('abstract'),
-                    "published_date": metadata.get('published_date'),
-                    "updated_date": metadata.get('updated_date'),
+                    "published_date": published_date,
+                    "updated_date": updated_date,
                     "categories": metadata.get('categories', []),
                     "primary_category": metadata.get('primary_category'),
                     "pdf_url": metadata.get('pdf_url'),
