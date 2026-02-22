@@ -8058,3 +8058,212 @@ DETAIL:  Key (arxiv_id)=(2602.16703v1) already exists.
 2026-02-19 18:14:47,913 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
 2026-02-19 18:14:47,913 - services.worker - INFO - Generated and stored embedding for paper ab333f03-1959-488c-bc47-1a3883a681c1
 2026-02-19 18:14:47,923 - services.worker - INFO - Successfully processed job 7e50fe37-f482-4818-bc07-2355daed0ce4
+2026-02-19 18:15:12,382 - services.graph_populator - INFO - Populated graph for paper 77705824-1e14-4e6a-8f27-974656441a0f
+2026-02-19 18:15:12,739 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:15:12,740 - services.worker - INFO - Generated and stored embedding for paper 77705824-1e14-4e6a-8f27-974656441a0f
+2026-02-19 18:15:12,741 - services.worker - INFO - Successfully processed job f2c07375-7b00-4f21-a914-e0c65204bd1b
+2026-02-19 18:15:12,888 - services.graph_populator - INFO - Populated graph for paper 30b1bc6b-c601-4119-9fe0-9a4ebece124a
+2026-02-19 18:15:13,286 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:15:13,286 - services.worker - INFO - Generated and stored embedding for paper 30b1bc6b-c601-4119-9fe0-9a4ebece124a
+2026-02-19 18:15:13,288 - services.worker - INFO - Successfully processed job 71851995-7509-4b49-b325-a3aae55e7e67
+2026-02-19 18:17:58,337 - services.worker - INFO - Processing job ee79c89a-d67a-4951-8d16-3900d919fad2: arxiv/2602.16703v1
+2026-02-19 18:18:11,820 - services.graph_populator - INFO - Populated graph for paper fbda9b9b-87e8-4a05-bfc0-344ec9244772
+2026-02-19 18:18:12,310 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:18:12,310 - services.worker - INFO - Generated and stored embedding for paper fbda9b9b-87e8-4a05-bfc0-344ec9244772
+2026-02-19 18:18:12,312 - services.worker - INFO - Successfully processed job ee79c89a-d67a-4951-8d16-3900d919fad2
+2026-02-19 18:24:04,729 - services.worker - INFO - Processing job 30475185-f7be-4e0b-bc5e-d75a5a83d1f8: arxiv/2602.16709v1
+2026-02-19 18:24:04,731 - services.worker - INFO - Processing job aac5acc9-1568-4441-bd31-7edc8233b71d: arxiv/2602.16708v1
+2026-02-19 18:24:04,731 - services.worker - INFO - Processing job 56a9c321-c3c8-4d24-93c5-e133efacf23f: arxiv/2602.16704v1
+2026-02-19 18:24:21,093 - services.graph_populator - INFO - Populated graph for paper 9b0d7de2-05f2-4b5b-a180-d73c88411738
+2026-02-19 18:24:21,335 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:24:21,336 - services.worker - INFO - Generated and stored embedding for paper 9b0d7de2-05f2-4b5b-a180-d73c88411738
+2026-02-19 18:24:21,337 - services.worker - INFO - Successfully processed job 30475185-f7be-4e0b-bc5e-d75a5a83d1f8
+2026-02-19 18:24:21,357 - services.worker - INFO - Processing job 68b1fc03-d1d3-4c07-a76e-fa119d24614c: arxiv/2602.16703v1
+2026-02-19 18:24:21,372 - services.graph_populator - INFO - Populated graph for paper 035d9090-7cb1-4398-85cb-5842462f7700
+2026-02-19 18:24:21,767 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:24:21,767 - services.worker - INFO - Generated and stored embedding for paper 035d9090-7cb1-4398-85cb-5842462f7700
+2026-02-19 18:24:21,769 - services.worker - INFO - Successfully processed job 56a9c321-c3c8-4d24-93c5-e133efacf23f
+2026-02-19 18:24:21,788 - services.worker - INFO - Processing job a2dd89a6-f530-4f05-bd22-51fb4dfff078: arxiv/2602.16699v1
+2026-02-19 18:24:21,922 - services.graph_populator - INFO - Populated graph for paper 28ff58a8-d050-4bdf-96d5-e841249531bb
+2026-02-19 18:24:22,269 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:24:22,269 - services.worker - INFO - Generated and stored embedding for paper 28ff58a8-d050-4bdf-96d5-e841249531bb
+2026-02-19 18:24:22,271 - services.worker - INFO - Successfully processed job aac5acc9-1568-4441-bd31-7edc8233b71d
+2026-02-19 18:24:22,288 - services.worker - INFO - Processing job 23f4b735-35d6-4975-95ba-83c20926bb54: arxiv/2602.16698v1
+2026-02-19 18:24:50,280 - services.graph_populator - INFO - Populated graph for paper fbda9b9b-87e8-4a05-bfc0-344ec9244772
+2026-02-19 18:24:50,547 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:24:50,547 - services.worker - INFO - Generated and stored embedding for paper fbda9b9b-87e8-4a05-bfc0-344ec9244772
+2026-02-19 18:24:50,549 - services.worker - INFO - Successfully processed job 68b1fc03-d1d3-4c07-a76e-fa119d24614c
+2026-02-19 18:24:50,567 - services.worker - INFO - Processing job b2bc28ac-22e5-4c39-8447-9e2cdbddfb40: arxiv/2602.16697v1
+2026-02-19 18:24:50,595 - services.graph_populator - INFO - Populated graph for paper 4fa1a6df-1a66-45cd-87f2-362ec2cb3d93
+2026-02-19 18:24:50,796 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:24:50,796 - services.worker - INFO - Generated and stored embedding for paper 4fa1a6df-1a66-45cd-87f2-362ec2cb3d93
+2026-02-19 18:24:50,798 - services.worker - INFO - Successfully processed job a2dd89a6-f530-4f05-bd22-51fb4dfff078
+2026-02-19 18:24:50,816 - services.worker - INFO - Processing job 642c6bb8-4933-4b27-8b7e-1cf941057e6d: arxiv/2602.16696v1
+2026-02-19 18:24:52,874 - services.graph_populator - INFO - Populated graph for paper ab333f03-1959-488c-bc47-1a3883a681c1
+2026-02-19 18:24:53,109 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:24:53,109 - services.worker - INFO - Generated and stored embedding for paper ab333f03-1959-488c-bc47-1a3883a681c1
+2026-02-19 18:24:53,116 - services.worker - INFO - Successfully processed job 23f4b735-35d6-4975-95ba-83c20926bb54
+2026-02-19 18:24:53,144 - services.worker - INFO - Processing job 772ce910-b8c2-4b27-929d-55ee879251c8: arxiv/2602.16690v1
+2026-02-19 18:24:53,281 - services.graph_populator - INFO - Populated graph for paper b4f785e3-83ed-4f90-9c90-bef9a4a89b1b
+2026-02-19 18:24:53,520 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:24:53,520 - services.worker - INFO - Generated and stored embedding for paper b4f785e3-83ed-4f90-9c90-bef9a4a89b1b
+2026-02-19 18:25:03,498 - services.worker - INFO - Successfully processed job b2bc28ac-22e5-4c39-8447-9e2cdbddfb40
+2026-02-19 18:25:06,592 - services.worker - INFO - Processing job 9f1cc45c-01f2-47a3-bc55-14f6952946e3: arxiv/2602.16689v1
+2026-02-19 18:25:06,928 - services.graph_populator - INFO - Populated graph for paper a948c5ef-f685-4c2e-b435-ed2fe261fb23
+2026-02-19 18:25:07,174 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:07,174 - services.worker - INFO - Generated and stored embedding for paper a948c5ef-f685-4c2e-b435-ed2fe261fb23
+2026-02-19 18:25:07,179 - services.worker - INFO - Successfully processed job 772ce910-b8c2-4b27-929d-55ee879251c8
+2026-02-19 18:25:07,198 - services.worker - INFO - Processing job 9a57235f-1724-47af-97ec-b8f9bc88ef1b: arxiv/2602.16688v1
+2026-02-19 18:25:07,315 - services.graph_populator - INFO - Populated graph for paper 30b1bc6b-c601-4119-9fe0-9a4ebece124a
+2026-02-19 18:25:07,582 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:07,583 - services.worker - INFO - Generated and stored embedding for paper 30b1bc6b-c601-4119-9fe0-9a4ebece124a
+2026-02-19 18:25:07,596 - services.worker - INFO - Successfully processed job 642c6bb8-4933-4b27-8b7e-1cf941057e6d
+2026-02-19 18:25:20,404 - services.worker - INFO - Processing job 4943698c-53e8-439b-8250-ea4d67c0a31b: arxiv/2602.16687v1
+2026-02-19 18:25:20,606 - services.graph_populator - INFO - Populated graph for paper 7b54a821-de80-4185-9551-95ca498ee5ba
+2026-02-19 18:25:20,895 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:20,895 - services.worker - INFO - Generated and stored embedding for paper 7b54a821-de80-4185-9551-95ca498ee5ba
+2026-02-19 18:25:20,898 - services.worker - INFO - Successfully processed job 9a57235f-1724-47af-97ec-b8f9bc88ef1b
+2026-02-19 18:25:20,916 - services.worker - INFO - Processing job a422355f-15ac-406b-98fe-4f0ddae18f85: arxiv/2602.16684v1
+2026-02-19 18:25:21,014 - services.graph_populator - INFO - Populated graph for paper 77705824-1e14-4e6a-8f27-974656441a0f
+2026-02-19 18:25:21,374 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:21,376 - services.worker - INFO - Generated and stored embedding for paper 77705824-1e14-4e6a-8f27-974656441a0f
+2026-02-19 18:25:35,744 - services.worker - INFO - Successfully processed job 9f1cc45c-01f2-47a3-bc55-14f6952946e3
+2026-02-19 18:25:35,774 - services.worker - INFO - Processing job 0158e20d-9b5f-45d0-9050-dba5b1972441: arxiv/2602.16673v1
+2026-02-19 18:25:36,165 - services.graph_populator - INFO - Populated graph for paper d54edeb3-4b88-40e9-819b-ab844697e1ec
+2026-02-19 18:25:36,410 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:36,410 - services.worker - INFO - Generated and stored embedding for paper d54edeb3-4b88-40e9-819b-ab844697e1ec
+2026-02-19 18:25:36,411 - services.worker - INFO - Successfully processed job 4943698c-53e8-439b-8250-ea4d67c0a31b
+2026-02-19 18:25:36,428 - services.worker - INFO - Processing job 30961b94-55bd-418b-9db5-21007c02051a: arxiv/2602.16671v1
+2026-02-19 18:25:36,987 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16673v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:37,249 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:37,249 - services.worker - INFO - Generated and stored embedding for paper 625f8ad2-5efe-413f-a273-6c93a49c84ee
+2026-02-19 18:25:37,250 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16671v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:37,547 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:37,547 - services.worker - INFO - Generated and stored embedding for paper a05a4c76-c575-465e-9d91-42ebd709761b
+2026-02-19 18:25:37,548 - services.worker - INFO - Successfully processed job 0158e20d-9b5f-45d0-9050-dba5b1972441
+2026-02-19 18:25:37,548 - services.worker - INFO - Successfully processed job 30961b94-55bd-418b-9db5-21007c02051a
+2026-02-19 18:25:37,575 - services.worker - INFO - Processing job b23b3ffc-cb54-4c00-b886-128fb75e633f: arxiv/2602.16666v1
+2026-02-19 18:25:37,576 - services.worker - INFO - Processing job 6beef8a9-cb0b-4b02-bdc4-91b61b809350: arxiv/2602.16660v1
+2026-02-19 18:25:37,584 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16666v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:37,891 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:37,892 - services.worker - INFO - Generated and stored embedding for paper 1496e58b-9368-495b-ae69-1dd1362f43fc
+2026-02-19 18:25:37,892 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16660v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:38,518 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:38,518 - services.worker - INFO - Generated and stored embedding for paper 6575cbc4-b6ac-4594-b747-ce04b803e6f5
+2026-02-19 18:25:38,519 - services.worker - INFO - Successfully processed job b23b3ffc-cb54-4c00-b886-128fb75e633f
+2026-02-19 18:25:38,519 - services.worker - INFO - Successfully processed job 6beef8a9-cb0b-4b02-bdc4-91b61b809350
+2026-02-19 18:25:38,547 - services.worker - INFO - Processing job 316fb63d-acd5-4067-b78e-5944c37e4082: arxiv/2602.16656v1
+2026-02-19 18:25:38,547 - services.worker - INFO - Processing job cad18550-0057-41c5-ba5c-0496f65a45de: arxiv/2602.16653v1
+2026-02-19 18:25:38,553 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16656v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:38,940 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:38,940 - services.worker - INFO - Generated and stored embedding for paper 2ec6ab10-2ebb-4540-b7f5-8f660d47ab6a
+2026-02-19 18:25:38,940 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16653v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:39,265 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:39,265 - services.worker - INFO - Generated and stored embedding for paper 4fed81f9-a364-4479-82de-4e0aaa04dc95
+2026-02-19 18:25:39,267 - services.worker - INFO - Successfully processed job 316fb63d-acd5-4067-b78e-5944c37e4082
+2026-02-19 18:25:39,268 - services.worker - INFO - Successfully processed job cad18550-0057-41c5-ba5c-0496f65a45de
+2026-02-19 18:25:39,297 - services.worker - INFO - Processing job d9191772-f3e0-4986-9c70-8bd80c367a95: arxiv/2602.16650v1
+2026-02-19 18:25:39,298 - services.worker - INFO - Processing job 1f6ae431-8c31-423a-8653-9686842169ac: arxiv/2602.16643v1
+2026-02-19 18:25:39,302 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16643v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:39,817 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:39,817 - services.worker - INFO - Generated and stored embedding for paper e0799d13-a063-42b5-98cc-93d2a688c1fa
+2026-02-19 18:25:39,818 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16650v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:40,252 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:40,252 - services.worker - INFO - Generated and stored embedding for paper 1a9ff051-222b-4ff9-a38e-04f311664a98
+2026-02-19 18:25:40,253 - services.worker - INFO - Successfully processed job 1f6ae431-8c31-423a-8653-9686842169ac
+2026-02-19 18:25:40,254 - services.worker - INFO - Successfully processed job d9191772-f3e0-4986-9c70-8bd80c367a95
+2026-02-19 18:25:40,282 - services.worker - INFO - Processing job aa0c5685-3d23-4427-bf9d-f034019d637e: arxiv/2602.16642v1
+2026-02-19 18:25:40,282 - services.worker - INFO - Processing job 3082a6f9-0315-4285-8dd8-ae49473b9bbe: arxiv/2602.16640v1
+2026-02-19 18:25:40,302 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16642v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:40,740 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:40,740 - services.worker - INFO - Generated and stored embedding for paper 2f474058-3f95-4622-9812-8dc09a95517d
+2026-02-19 18:25:40,741 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16640v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:41,063 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:41,063 - services.worker - INFO - Generated and stored embedding for paper e2eddf0a-d475-4bb6-ae94-88310e4ef0c9
+2026-02-19 18:25:41,064 - services.worker - INFO - Successfully processed job aa0c5685-3d23-4427-bf9d-f034019d637e
+2026-02-19 18:25:41,064 - services.worker - INFO - Successfully processed job 3082a6f9-0315-4285-8dd8-ae49473b9bbe
+2026-02-19 18:25:41,091 - services.worker - INFO - Processing job 2093fe5d-756e-46fb-92e4-c8280de3f405: arxiv/2602.16639v1
+2026-02-19 18:25:41,091 - services.worker - INFO - Processing job f3bc6a38-d6cc-4468-be92-b25a8145b7b8: arxiv/2602.16634v1
+2026-02-19 18:25:41,097 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16639v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:41,339 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:41,340 - services.worker - INFO - Generated and stored embedding for paper 2b5fcbcc-58c9-4449-a3f8-f5d0c86f1675
+2026-02-19 18:25:41,340 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16634v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:41,604 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:41,604 - services.worker - INFO - Generated and stored embedding for paper 7e2702fd-eb75-4204-9b5b-d1bab056faa6
+2026-02-19 18:25:41,605 - services.worker - INFO - Successfully processed job 2093fe5d-756e-46fb-92e4-c8280de3f405
+2026-02-19 18:25:41,605 - services.worker - INFO - Successfully processed job f3bc6a38-d6cc-4468-be92-b25a8145b7b8
+2026-02-19 18:25:41,631 - services.worker - INFO - Processing job 36f4b65e-6c04-456b-840c-f21397e69ff9: arxiv/2602.16629v1
+2026-02-19 18:25:41,632 - services.worker - INFO - Processing job b331cd56-9528-4884-a397-6ce35d0920b0: arxiv/2602.16626v1
+2026-02-19 18:25:41,638 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16626v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:41,857 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:41,857 - services.worker - INFO - Generated and stored embedding for paper 21e9cd15-c24f-49f9-9361-7edd8401d299
+2026-02-19 18:25:41,857 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16629v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:42,084 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:42,085 - services.worker - INFO - Generated and stored embedding for paper b0de9283-f605-404a-acc8-b74cc065f85d
+2026-02-19 18:25:42,086 - services.worker - INFO - Successfully processed job b331cd56-9528-4884-a397-6ce35d0920b0
+2026-02-19 18:25:42,086 - services.worker - INFO - Successfully processed job 36f4b65e-6c04-456b-840c-f21397e69ff9
+2026-02-19 18:25:42,112 - services.worker - INFO - Processing job d8617254-efeb-4bfa-8996-c04f4d05cf55: arxiv/2602.16612v1
+2026-02-19 18:25:42,113 - services.worker - INFO - Processing job 207d288c-55ad-4ae9-8451-262991839c34: arxiv/2602.16610v1
+2026-02-19 18:25:42,118 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16612v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:42,438 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:42,439 - services.worker - INFO - Generated and stored embedding for paper 1c11a4ac-d36d-46b2-b6bb-f061c07c05b8
+2026-02-19 18:25:42,439 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16610v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:42,649 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:42,649 - services.worker - INFO - Generated and stored embedding for paper d495c038-832d-48c7-bac5-ebfbe7b3710a
+2026-02-19 18:25:42,650 - services.worker - INFO - Successfully processed job d8617254-efeb-4bfa-8996-c04f4d05cf55
+2026-02-19 18:25:42,650 - services.worker - INFO - Successfully processed job 207d288c-55ad-4ae9-8451-262991839c34
+2026-02-19 18:25:42,676 - services.worker - INFO - Processing job 1e1e7692-f7b7-4a9c-bd1b-14be8daa2e26: arxiv/2602.16609v1
+2026-02-19 18:25:42,677 - services.worker - INFO - Processing job 23bbb1a2-02a1-497e-97a2-d3dfb6a45f05: arxiv/2602.16608v1
+2026-02-19 18:25:42,684 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16609v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:42,888 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:42,888 - services.worker - INFO - Generated and stored embedding for paper c5bc6a68-d95e-4fe2-8f1a-1dcdb63783d7
+2026-02-19 18:25:42,888 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16608v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:43,155 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:43,156 - services.worker - INFO - Generated and stored embedding for paper c925fa48-1d91-44bf-b024-855281a23c21
+2026-02-19 18:25:43,157 - services.worker - INFO - Successfully processed job 1e1e7692-f7b7-4a9c-bd1b-14be8daa2e26
+2026-02-19 18:25:43,157 - services.worker - INFO - Successfully processed job 23bbb1a2-02a1-497e-97a2-d3dfb6a45f05
+2026-02-19 18:25:43,183 - services.worker - INFO - Processing job fe28e6f0-8595-4a4f-a94f-ca18185857d3: arxiv/2602.16607v1
+2026-02-19 18:25:43,184 - services.worker - INFO - Processing job c3515d4b-088a-4cbc-95e5-b10273983516: arxiv/2602.16603v1
+2026-02-19 18:25:43,190 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16603v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:43,466 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:43,466 - services.worker - INFO - Generated and stored embedding for paper 5401f6be-24f5-4502-bbe8-9ec914cd6a07
+2026-02-19 18:25:43,466 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16607v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:43,730 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:43,730 - services.worker - INFO - Generated and stored embedding for paper 3f869801-e12d-4e0b-a265-b7d0becb8ec4
+2026-02-19 18:25:43,731 - services.worker - INFO - Successfully processed job c3515d4b-088a-4cbc-95e5-b10273983516
+2026-02-19 18:25:43,731 - services.worker - INFO - Successfully processed job fe28e6f0-8595-4a4f-a94f-ca18185857d3
+2026-02-19 18:25:43,757 - services.worker - INFO - Processing job 3d25b183-b2b5-4a8d-9c62-e33dceedfeed: arxiv/2602.16601v1
+2026-02-19 18:25:43,758 - services.worker - INFO - Processing job 10e7e855-b63c-4395-94ac-00ccf060bd63: arxiv/2602.16600v1
+2026-02-19 18:25:43,764 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16601v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:43,937 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:43,938 - services.worker - INFO - Generated and stored embedding for paper ce4d8aa9-2504-4bae-9dbb-1e9350d599a6
+2026-02-19 18:25:43,938 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16600v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:44,227 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:44,228 - services.worker - INFO - Generated and stored embedding for paper 1304180c-8b62-4a23-8bd3-7a9293e6710c
+2026-02-19 18:25:44,230 - services.worker - INFO - Successfully processed job 3d25b183-b2b5-4a8d-9c62-e33dceedfeed
+2026-02-19 18:25:44,230 - services.worker - INFO - Successfully processed job 10e7e855-b63c-4395-94ac-00ccf060bd63
+2026-02-19 18:25:44,258 - services.worker - INFO - Processing job 9df61a24-a707-463a-9915-f4cbcf0e4c34: arxiv/2602.16596v1
+2026-02-19 18:25:44,258 - services.worker - INFO - Processing job 30c0eeec-e2de-43f3-a7b5-9fe142938229: arxiv/2602.16590v1
+2026-02-19 18:25:44,263 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16596v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:44,498 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:44,498 - services.worker - INFO - Generated and stored embedding for paper 0b88c105-bd32-4413-914e-c524dd3cdb98
+2026-02-19 18:25:44,498 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16590v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:44,713 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:44,713 - services.worker - INFO - Generated and stored embedding for paper d390d66b-5a85-41ee-9250-8fc1e9d714d8
+2026-02-19 18:25:44,715 - services.worker - INFO - Successfully processed job 9df61a24-a707-463a-9915-f4cbcf0e4c34
+2026-02-19 18:25:44,715 - services.worker - INFO - Successfully processed job 30c0eeec-e2de-43f3-a7b5-9fe142938229
+2026-02-19 18:25:44,741 - services.worker - INFO - Processing job 69818437-267b-4352-8293-f7c518c9b5a2: arxiv/2602.16585v1
+2026-02-19 18:25:44,741 - services.worker - INFO - Processing job 8fae9d58-ffe1-437e-85e2-2ed51f408b33: arxiv/2602.16579v1
+2026-02-19 18:25:44,746 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16585v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:44,997 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:44,997 - services.worker - INFO - Generated and stored embedding for paper 470ed520-4d92-436e-a119-04eef5d7553b
+2026-02-19 18:25:44,998 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16579v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:45,416 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:45,417 - services.worker - INFO - Generated and stored embedding for paper 65edc984-8099-488b-bff4-f6e89ccbc071
+2026-02-19 18:25:45,418 - services.worker - INFO - Successfully processed job 69818437-267b-4352-8293-f7c518c9b5a2
+2026-02-19 18:25:45,418 - services.worker - INFO - Successfully processed job 8fae9d58-ffe1-437e-85e2-2ed51f408b33
+2026-02-19 18:25:45,446 - services.worker - INFO - Processing job 2576ed74-480d-4af8-91ad-01431ffce1b3: arxiv/2602.16578v1
+2026-02-19 18:25:45,451 - services.worker - ERROR - Error downloading PDF from https://arxiv.org/pdf/2602.16578v1: Cannot connect to host arxiv.org:443 ssl:default [Name or service not known]
+2026-02-19 18:25:45,760 - httpx - INFO - HTTP Request: PUT http://qdrant:6333/collections/papers/points?wait=true "HTTP/1.1 200 OK"
+2026-02-19 18:25:45,760 - services.worker - INFO - Generated and stored embedding for paper 7f9055e8-842f-4e01-a16b-727f7e3038b0
+2026-02-19 18:25:45,762 - services.worker - INFO - Successfully processed job 2576ed74-480d-4af8-91ad-01431ffce1b3
