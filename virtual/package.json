@@ -1,0 +1,32 @@
+{
+  "name": "trademock-india",
+  "version": "1.0.0",
+  "description": "Virtual stock market simulator for Indian markets",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "db:migrate": "cd apps/api && pnpm prisma migrate dev",
+    "db:generate": "cd apps/api && pnpm prisma generate",
+    "db:seed": "cd apps/api && pnpm prisma db seed",
+    "db:studio": "cd apps/api && pnpm prisma studio"
+  },
+  "keywords": [
+    "trading",
+    "stock-market",
+    "simulator"
+  ],
+  "author": "",
+  "license": "MIT",
+  "packageManager": "pnpm@10.9.0",
+  "devDependencies": {
+    "@types/node": "^20.19.33",
+    "eslint": "^8.57.1",
+    "prettier": "^3.8.1",
+    "turbo": "^2.8.9",
+    "typescript": "^5.9.3"
+  }
+}
