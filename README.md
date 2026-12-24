@@ -20,7 +20,3 @@ monorepo_projects/
 ## Getting Started
 
 Each project is self-contained with its own dependencies and setup instructions. Refer to the individual project READMEs linked above.
-
-## Commit Author
-
-All commits use `mahendra.k12@gmail.com` as the author email.
